@@ -40,4 +40,41 @@ public class SortService {
         //System.out.println(Arrays.toString(arr));
     }
 
+    // Busca el elemento más pequeño y lo pone al principio, repitiendo proceso
+    public int[] selectionSort(int[] arr) {
+        int n = arr.length;
+
+        for (int i = 0; i < n - 1; i++) {
+            int min_idx = i;
+            for (int j = i + 1; j < n; j++) {
+                if (arr[j] < arr[min_idx]) {
+                    min_idx = j;
+                }
+            }
+            // Intercambio (Swap)
+            int temp = arr[min_idx];
+            arr[min_idx] = arr[i];
+            arr[i] = temp;
+        }
+        return arr;
+    }
+
+    // Construye el array ordenado uno a uno, moviendo elementos mayores hacia atrás
+    public int[] insertionSort(int[] arr) {
+        int n = arr.length;
+        for (int i = 1; i < n; ++i) {
+            int key = arr[i];
+            int j = i - 1;
+
+            // Mover los elementos del arr[0..i-1] que son mayores que la 'key'
+            // a una posición adelante de su posición actual
+            while (j >= 0 && arr[j] > key) {
+                arr[j + 1] = arr[j];
+                j = j - 1;
+            }
+            arr[j + 1] = key;
+        }
+        return arr;
+    }
+
 }

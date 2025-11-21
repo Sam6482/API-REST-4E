@@ -19,7 +19,6 @@ public class SortController {
     @PostMapping("/burbuja")
     public int[] bubbleSort(@RequestBody RequestCadena request){
 
-        
         String[] partes= request.getCadena().split(",");//Recibimos el String y lo convertimos en un arreglo de String
         int [] numeros = new int[partes.length]; // Declaracion de el arreglo de numeros
         for (int i = 0; i < partes.length; i++) { // Cada numero recibido se convierte en un numero entero
@@ -27,6 +26,30 @@ public class SortController {
             numeros[i] = Integer.parseInt(partes[i]); //Los guarda en la posicion que estaban los numeros
         }
         return service.sort(numeros);
+    }
+
+    @PostMapping("/selection")
+    public int[] SelectionSort(@RequestBody RequestCadena request){
+
+        String[] partes= request.getCadena().split(",");//Recibimos el String y lo convertimos en un arreglo de String
+        int [] numeros = new int[partes.length]; // Declaracion de el arreglo de numeros
+        for (int i = 0; i < partes.length; i++) { // Cada numero recibido se convierte en un numero entero
+
+            numeros[i] = Integer.parseInt(partes[i]); //Los guarda en la posicion que estaban los numeros
+        }
+        return service.selectionSort(numeros);
+    }
+
+    @PostMapping("/insertion")
+    public int[] insertionSort(@RequestBody RequestCadena request){
+
+        String[] partes= request.getCadena().split(",");//Recibimos el String y lo convertimos en un arreglo de String
+        int [] numeros = new int[partes.length]; // Declaracion de el arreglo de numeros
+        for (int i = 0; i < partes.length; i++) { // Cada numero recibido se convierte en un numero entero
+
+            numeros[i] = Integer.parseInt(partes[i]); //Los guarda en la posicion que estaban los numeros
+        }
+        return service.insertionSort(numeros);
     }
 
 }
